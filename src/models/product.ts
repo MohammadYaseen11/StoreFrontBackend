@@ -3,7 +3,7 @@ import client from "../database";
 export interface Product {
   id?: number;
   name: string;
-  price: number;
+  price: string;
   category?: string;
 }
 
@@ -37,7 +37,11 @@ export class ProductModel {
       const conn = await client.connect();
       const sql =
         "INSERT INTO products (name, price, category) VALUES($1, $2, $3) RETURNING *";
-      const result = await conn.query(sql, [p.name, p.price, p.category]);
+      const result = await conn.query(sql, [
+        p.name,
+        parseFloat(p.price),
+        p.category,
+      ]);
       conn.release();
       return result.rows[0];
     } catch (err) {
@@ -50,7 +54,12 @@ export class ProductModel {
       const conn = await client.connect();
       const sql =
         "UPDATE products SET name=($1), price=($2), category=($3) WHERE id=($4) RETURNING *";
-      const result = await conn.query(sql, [p.name, p.price, p.category, id]);
+      const result = await conn.query(sql, [
+        p.name,
+        parseFloat(p.price),
+        p.category,
+        id,
+      ]);
       conn.release();
       return result.rows[0];
     } catch (err) {

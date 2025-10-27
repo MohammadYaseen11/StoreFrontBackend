@@ -1,10 +1,8 @@
 import supertest from "supertest";
 import app from "../server";
-import { UserModel } from "../models/user";
 import client from "../database";
 
 const request = supertest(app);
-const userModel = new UserModel();
 
 describe("User Handler", () => {
   let token: string;

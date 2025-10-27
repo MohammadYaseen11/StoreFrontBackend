@@ -27,7 +27,7 @@ describe("OrderProduct Handler", () => {
       .set("Authorization", `Bearer ${token}`)
       .send({
         name: "Test Product",
-        price: 29.99,
+        price: "29.99",
         category: "Electronics",
       });
 

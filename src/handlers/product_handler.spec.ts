@@ -34,7 +34,7 @@ describe("Product Handler", () => {
       .set("Authorization", `Bearer ${token}`)
       .send({
         name: "Test Product",
-        price: 29.99,
+        price: "29.99",
         category: "Electronics",
       });
     expect(response.status).toBe(200);
@@ -60,7 +60,7 @@ describe("Product Handler", () => {
       .set("Authorization", `Bearer ${token}`)
       .send({
         name: "Updated Product",
-        price: 39.99,
+        price: "39.99",
         category: "Electronics",
       });
     expect(response.status).toBe(200);

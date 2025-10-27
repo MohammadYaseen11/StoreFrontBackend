@@ -19,7 +19,7 @@ describe("Product Model", () => {
   it("should create a new product", async () => {
     const product = await model.create({
       name: "Test Product",
-      price: 29.99,
+      price: "29.99",
       category: "Electronics",
     });
     expect(product.name).toBe("Test Product");
@@ -40,7 +40,7 @@ describe("Product Model", () => {
   it("should update a product", async () => {
     const product = await model.update(1, {
       name: "Updated Product",
-      price: 39.99,
+      price: "39.99",
       category: "Electronics",
     });
     expect(product.name).toBe("Updated Product");

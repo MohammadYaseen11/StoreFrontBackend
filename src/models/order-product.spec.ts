@@ -25,7 +25,7 @@ describe("OrderProduct Model", () => {
 
     await productModel.create({
       name: "Test Product",
-      price: 29.99,
+      price: "29.99",
       category: "Electronics",
     });
 

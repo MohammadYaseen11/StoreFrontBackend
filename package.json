@@ -7,7 +7,7 @@
     "build": "npx tsc",
     "start": "node dist/server.js",
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "test": "cross-env ENV=test npx jasmine --config=jasmine.json",
+    "test": "npm run build && cross-env ENV=test npx jasmine --config=jasmine.json",
     "test:watch": "ts-node-dev --watch src --ext ts --exec npm run test"
   },
   "keywords": [
